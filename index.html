@@ -12,31 +12,47 @@
       name="copyright"
       content="Copyright © 2025-2026 eonsee (https://github.com/eonsee/doprint). Apache-2.0."
     />
-    <title>DoPrint · 打印模板设计，精准到毫米</title>
+    <title data-i18n="meta.title">DoPrint · 打印模板设计，精准到毫米</title>
     <meta
       name="description"
       content="DoPrint 是一款面向打印场景的可视化模板设计器：真实毫米画布、专业表格、套打对位、模板中心与 SVG / PDF 输出，同时提供 Vue 3 / Vue 2.7 组件库，开源 Apache-2.0。"
+      data-i18n-attr="content:meta.description"
     />
     <meta
       name="keywords"
       content="打印模板设计器,标签设计器,套打,出库单,送货单,面单,Vue 组件库,PDF 打印,SVG 打印,DoPrint"
+      data-i18n-attr="content:meta.keywords"
     />
     <link rel="canonical" href="https://doprint.top/" />
     <meta name="theme-color" content="#0a0a0a" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="DoPrint 设计器" />
-    <meta property="og:title" content="DoPrint · 打印模板设计，精准到毫米" />
+    <meta
+      property="og:site_name"
+      content="DoPrint 设计器"
+      data-i18n-attr="content:meta.siteName"
+    />
+    <meta
+      property="og:title"
+      content="DoPrint · 打印模板设计，精准到毫米"
+      data-i18n-attr="content:meta.title"
+    />
     <meta
       property="og:description"
       content="毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先，Vue 3 / Vue 2.7 开箱即用。"
+      data-i18n-attr="content:meta.ogDescription"
     />
     <meta property="og:url" content="https://doprint.top/" />
     <meta property="og:image" content="https://doprint.top/og-cover.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DoPrint · 打印模板设计，精准到毫米" />
+    <meta
+      name="twitter:title"
+      content="DoPrint · 打印模板设计，精准到毫米"
+      data-i18n-attr="content:meta.title"
+    />
     <meta
       name="twitter:description"
       content="毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先。"
+      data-i18n-attr="content:meta.twitterDescription"
     />
     <meta name="twitter:image" content="https://doprint.top/og-cover.png" />
     <link
@@ -45,6 +61,11 @@
     />
     <script>
       document.documentElement.classList.add('js')
+      try {
+        if (localStorage.getItem('doprint.lang.v1') === 'en') {
+          document.documentElement.lang = 'en'
+        }
+      } catch (e) {}
     </script>
     <link rel="stylesheet" href="./landing/landing.css" />
     <script type="application/ld+json">
@@ -80,11 +101,11 @@
     ></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到主要内容</a>
+    <a class="skip-link" href="#main" data-i18n="a11y.skip">跳到主要内容</a>
 
     <header class="site-header" id="siteHeader">
       <div class="nav">
-        <a class="brand" href="/" aria-label="DoPrint 首页">
+        <a class="brand" href="/" aria-label="DoPrint 首页" data-i18n-attr="aria-label:a11y.home">
           <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M22 2.2v28.6" />
             <circle cx="11" cy="22" r="8.8" />
@@ -92,11 +113,11 @@
           <span class="brand-name">doprint</span>
         </a>
 
-        <nav class="nav-center" aria-label="主导航">
-          <a href="#features">功能特性</a>
-          <a href="#templates">模板中心</a>
-          <a href="#integration">组件集成</a>
-          <a href="#opensource">开源</a>
+        <nav class="nav-center" aria-label="主导航" data-i18n-attr="aria-label:a11y.primaryNav">
+          <a href="#features" data-i18n="nav.features">功能特性</a>
+          <a href="#templates" data-i18n="nav.templates">模板中心</a>
+          <a href="#integration" data-i18n="nav.integration">组件集成</a>
+          <a href="#opensource" data-i18n="nav.opensource">开源</a>
         </nav>
 
         <div class="nav-actions">
@@ -113,8 +134,17 @@
             </svg>
             GitHub
           </a>
+          <button
+            class="lang-btn"
+            id="langBtn"
+            type="button"
+            aria-label="切换为英文"
+            title="Switch to English"
+          >
+            <span id="langLabel" lang="en">EN</span>
+          </button>
           <a class="pill pill-solid" href="./designer/">
-            在线体验
+            <span data-i18n="nav.try">在线体验</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
             </svg>
@@ -140,13 +170,19 @@
       </div>
 
       <div class="mobile-menu" id="mobileMenu" hidden>
-        <nav aria-label="移动端导航">
-          <a href="#features">功能特性</a>
-          <a href="#templates">模板中心</a>
-          <a href="#integration">组件集成</a>
-          <a href="#opensource">开源</a>
-          <a href="https://github.com/eonsee/doprint" target="_blank" rel="noopener">GitHub 仓库</a>
-          <a class="pill pill-solid" href="./designer/">在线体验</a>
+        <nav aria-label="移动端导航" data-i18n-attr="aria-label:a11y.mobileNav">
+          <a href="#features" data-i18n="nav.features">功能特性</a>
+          <a href="#templates" data-i18n="nav.templates">模板中心</a>
+          <a href="#integration" data-i18n="nav.integration">组件集成</a>
+          <a href="#opensource" data-i18n="nav.opensource">开源</a>
+          <a
+            href="https://github.com/eonsee/doprint"
+            target="_blank"
+            rel="noopener"
+            data-i18n="nav.githubRepo"
+            >GitHub 仓库</a
+          >
+          <a class="pill pill-solid" href="./designer/" data-i18n="nav.try">在线体验</a>
         </nav>
       </div>
     </header>
@@ -213,14 +249,14 @@
             rel="noopener"
           >
             <span class="dot" aria-hidden="true"></span>
-            开源打印模板设计器 · v1.1.3
+            <span data-i18n="hero.badge">开源打印模板设计器 · v1.1.3</span>
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M7 17 17 7" /><path d="M7 7h10v10" />
             </svg>
           </a>
 
           <h1 class="hero-title">
-            <span class="sr-only">DoPrint 打印模板设计器，打印模板设计，精准到毫米</span>
+            <span class="sr-only" data-i18n="hero.srTitle">DoPrint 打印模板设计器，打印模板设计，精准到毫米</span>
             <span class="wordmark" aria-hidden="true">
               <svg viewBox="0 0 1240 330" preserveAspectRatio="xMidYMid meet" focusable="false">
                 <defs>
@@ -240,24 +276,24 @@
             </span>
           </h1>
 
-          <p class="hero-sub">毫米级画布、专业表格、套打对位与数据绑定，从设计到打印，一次到位。</p>
+          <p class="hero-sub" data-i18n="hero.sub">毫米级画布、专业表格、套打对位与数据绑定，从设计到打印，一次到位。</p>
 
           <div class="hero-actions">
             <a class="btn btn-solid btn-lg" href="./designer/">
-              免费开始设计
+              <span data-i18n="hero.ctaPrimary">免费开始设计</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
               </svg>
             </a>
             <a class="btn btn-outline btn-lg" href="#features">
-              查看功能
+              <span data-i18n="hero.ctaSecondary">查看功能</span>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 5v14" /><path d="m6 13 6 6 6-6" />
               </svg>
             </a>
           </div>
 
-          <p class="hero-note">无需注册 <i>·</i> 本地优先</p>
+          <p class="hero-note" data-i18n-html="hero.note">无需注册 <i>·</i> 本地优先</p>
         </div>
       </section>
 
@@ -268,6 +304,7 @@
             <img
               src="./docs/images/overview.png"
               alt="DoPrint 设计器界面：A5 出库单设计与右侧页面属性面板"
+              data-i18n-attr="alt:hero.imageAlt"
               width="1600"
               height="900"
               fetchpriority="high"
@@ -282,16 +319,16 @@
         <div class="container">
           <div class="features-head">
             <div class="reveal">
-              <p class="kicker">核心能力</p>
-              <h2 class="sec-title">
+              <p class="kicker" data-i18n="features.kicker">核心能力</p>
+              <h2 class="sec-title" data-i18n-html="features.title">
                 从画布到纸面，<br />
                 把每个细节落到实处
               </h2>
             </div>
             <div class="features-aside reveal" style="--d: 100ms">
-              <p>为打印而生的设计器，每一个尺寸都有依据。</p>
+              <p data-i18n="features.aside">为打印而生的设计器，每一个尺寸都有依据。</p>
               <a class="text-link" href="./designer/">
-                在线试用
+                <span data-i18n="features.try">在线试用</span>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
                 </svg>
@@ -305,6 +342,7 @@
                 <img
                   src="./docs/images/template-center.png"
                   alt="DoPrint 模板中心展示多套官方打印模板"
+                  data-i18n-attr="alt:features.templates.alt"
                   width="1600"
                   height="900"
                   loading="lazy"
@@ -312,8 +350,8 @@
                 />
               </figure>
               <div class="card-body">
-                <h3>模板中心</h3>
-                <p>官方模板持续上新，一键克隆到本地。</p>
+                <h3 data-i18n="features.templates.title">模板中心</h3>
+                <p data-i18n="features.templates.desc">官方模板持续上新，一键克隆到本地。</p>
               </div>
             </article>
 
@@ -322,6 +360,7 @@
                 <img
                   src="./docs/images/table-editing.png"
                   alt="在 DoPrint 中编辑送货单表格，支持合并单元格与逐边边框"
+                  data-i18n-attr="alt:features.tables.alt"
                   width="1600"
                   height="900"
                   loading="lazy"
@@ -329,8 +368,8 @@
                 />
               </figure>
               <div class="card-body">
-                <h3>专业表格</h3>
-                <p>合并拆分、逐边边框，明细表一次拖好。</p>
+                <h3 data-i18n="features.tables.title">专业表格</h3>
+                <p data-i18n="features.tables.desc">合并拆分、逐边边框，明细表一次拖好。</p>
               </div>
             </article>
 
@@ -339,6 +378,7 @@
                 <img
                   src="./docs/images/datasource.png"
                   alt="DoPrint 连接 MySQL 数据源，将表结构与示例值导入模板"
+                  data-i18n-attr="alt:features.data.alt"
                   width="1600"
                   height="900"
                   loading="lazy"
@@ -346,8 +386,8 @@
                 />
               </figure>
               <div class="card-body">
-                <h3>数据绑定</h3>
-                <p>字段与条码直连数据源，明细自动重复。</p>
+                <h3 data-i18n="features.data.title">数据绑定</h3>
+                <p data-i18n="features.data.desc">字段与条码直连数据源，明细自动重复。</p>
               </div>
             </article>
 
@@ -356,6 +396,7 @@
                 <img
                   src="./docs/images/vector-preview.png"
                   alt="DoPrint 矢量预览物流面单，支持下载 SVG"
+                  data-i18n-attr="alt:features.vector.alt"
                   width="1600"
                   height="900"
                   loading="lazy"
@@ -363,8 +404,8 @@
                 />
               </figure>
               <div class="card-body">
-                <h3>矢量输出</h3>
-                <p>真实毫米生成 SVG / PDF，放大依然锐利。</p>
+                <h3 data-i18n="features.vector.title">矢量输出</h3>
+                <p data-i18n="features.vector.desc">真实毫米生成 SVG / PDF，放大依然锐利。</p>
               </div>
             </article>
           </div>
@@ -377,10 +418,10 @@
           <div class="dark-panel">
             <div class="dark-head">
               <div class="reveal">
-                <p class="kicker kicker-light">设计到打印</p>
-                <h2 class="sec-title">从布局到细节，<br />自在掌控设计节奏</h2>
+                <p class="kicker kicker-light" data-i18n="dark.kicker">设计到打印</p>
+                <h2 class="sec-title" data-i18n-html="dark.title">从布局到细节，<br />自在掌控设计节奏</h2>
               </div>
-              <p class="dark-note reveal" style="--d: 100ms">
+              <p class="dark-note reveal" style="--d: 100ms" data-i18n="dark.note">
                 像搭积木一样组合元素，随时撤销。
               </p>
             </div>
@@ -388,12 +429,12 @@
             <div class="bento">
               <article class="bento-card bento-white col-7 reveal">
                 <div class="bento-copy">
-                  <h3>毫米级画布</h3>
-                  <p>真实毫米坐标与纸张预设，屏幕上的 148 × 210 mm，就是纸上的 148 × 210 mm。</p>
+                  <h3 data-i18n="dark.canvas.title">毫米级画布</h3>
+                  <p data-i18n="dark.canvas.desc">真实毫米坐标与纸张预设，屏幕上的 148 × 210 mm，就是纸上的 148 × 210 mm。</p>
                 </div>
                 <div class="mm-visual" aria-hidden="true">
                   <span class="mm-figure">0.1<small>mm</small></span>
-                  <span class="mm-caption">最小步进 · 所见即所印</span>
+                  <span class="mm-caption" data-i18n="dark.canvas.caption">最小步进 · 所见即所印</span>
                   <svg class="ruler" viewBox="0 0 560 46" preserveAspectRatio="none" fill="none" stroke="currentColor">
                     <path d="M0 45.5h560" stroke-width="1" />
                     <path d="M0 45V33M40 45V36M80 45V33M120 45V36M160 45V33M200 45V36M240 45V33M280 45V36M320 45V33M360 45V36M400 45V33M440 45V36M480 45V33M520 45V36M560 45V33" stroke-width="1" />
@@ -403,8 +444,8 @@
 
               <article class="bento-card bento-dark col-5 reveal" style="--d: 80ms">
                 <div class="bento-copy">
-                  <h3>专业表格</h3>
-                  <p>合并拆分、逐边边框，复杂明细表也只是一次拖动的事。</p>
+                  <h3 data-i18n="dark.tables.title">专业表格</h3>
+                  <p data-i18n="dark.tables.desc">合并拆分、逐边边框，复杂明细表也只是一次拖动的事。</p>
                 </div>
                 <div class="table-shot" aria-hidden="true">
                   <img src="./docs/images/table-editing.png" alt="" loading="lazy" decoding="async" />
@@ -413,8 +454,8 @@
 
               <article class="bento-card bento-line col-4 reveal">
                 <div class="bento-copy">
-                  <h3>套打对位</h3>
-                  <p>扫描件铺底，底图不参与打印。</p>
+                  <h3 data-i18n="dark.align.title">套打对位</h3>
+                  <p data-i18n="dark.align.desc">扫描件铺底，底图不参与打印。</p>
                 </div>
                 <span class="reticle" aria-hidden="true">
                   <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1">
@@ -428,20 +469,20 @@
 
               <article class="bento-card bento-line col-4 reveal" style="--d: 80ms">
                 <div class="bento-copy">
-                  <h3>数据绑定</h3>
-                  <p>主从明细按行数自动重复。</p>
+                  <h3 data-i18n="dark.bind.title">数据绑定</h3>
+                  <p data-i18n="dark.bind.desc">主从明细按行数自动重复。</p>
                 </div>
                 <div class="code-chips" aria-hidden="true">
-                  <span>{{客户名称}}</span>
-                  <span>{{订单编号}}</span>
-                  <span>{{items[]}}</span>
+                  <span data-i18n="dark.bind.chip1">{{客户名称}}</span>
+                  <span data-i18n="dark.bind.chip2">{{订单编号}}</span>
+                  <span data-i18n="dark.bind.chip3">{{items[]}}</span>
                 </div>
               </article>
 
               <article class="bento-card bento-white col-4 reveal" style="--d: 160ms">
                 <div class="bento-copy">
-                  <h3>矢量输出</h3>
-                  <p>按实际毫米生成，放大依然锐利。</p>
+                  <h3 data-i18n="dark.vector.title">矢量输出</h3>
+                  <p data-i18n="dark.vector.desc">按实际毫米生成，放大依然锐利。</p>
                 </div>
                 <div class="format-stack" aria-hidden="true">
                   <span class="format-main">SVG<br />PDF</span>
@@ -457,12 +498,12 @@
       <section class="templates" id="templates">
         <div class="container template-grid">
           <div class="template-copy reveal">
-            <p class="kicker">模板中心</p>
-            <h2 class="sec-title">成品模板，<br />改改就能用</h2>
-            <p class="lead">官方模板持续上新，也可以把自己的设计存成模板，随时复用。</p>
+            <p class="kicker" data-i18n="templates.kicker">模板中心</p>
+            <h2 class="sec-title" data-i18n-html="templates.title">成品模板，<br />改改就能用</h2>
+            <p class="lead" data-i18n="templates.lead">官方模板持续上新，也可以把自己的设计存成模板，随时复用。</p>
 
             <a class="btn btn-solid" href="./designer/">
-              打开模板中心
+              <span data-i18n="templates.cta">打开模板中心</span>
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
               </svg>
@@ -474,6 +515,7 @@
               <img
                 src="./docs/images/template-center.png"
                 alt="DoPrint 模板中心页面，展示多套成品打印模板"
+                data-i18n-attr="alt:templates.alt"
                 width="1600"
                 height="900"
                 loading="lazy"
@@ -488,9 +530,9 @@
       <section class="integration" id="integration">
         <div class="container integration-grid">
           <div class="integration-copy reveal">
-            <p class="kicker">组件集成</p>
-            <h2 class="sec-title">几行代码，<br />放进你的系统</h2>
-            <p class="lead">Vue 3 / 2.7 双版本，ESM + CJS。</p>
+            <p class="kicker" data-i18n="integration.kicker">组件集成</p>
+            <h2 class="sec-title" data-i18n-html="integration.title">几行代码，<br />放进你的系统</h2>
+            <p class="lead" data-i18n="integration.lead">Vue 3 / 2.7 双版本，ESM + CJS。</p>
 
             <div class="install">
               <span class="install-prompt" aria-hidden="true">$</span>
@@ -500,7 +542,7 @@
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                 </svg>
-                <span>复制</span>
+                <span data-i18n="common.copy">复制</span>
               </button>
             </div>
 
@@ -510,7 +552,7 @@
               target="_blank"
               rel="noopener"
             >
-              查看集成文档
+              <span data-i18n="integration.docs">查看集成文档</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
               </svg>
@@ -520,7 +562,7 @@
           <div class="code-card reveal" style="--d: 100ms">
             <div class="code-head">
               <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div class="code-tabs" role="tablist" aria-label="框架版本">
+              <div class="code-tabs" role="tablist" aria-label="框架版本" data-i18n-attr="aria-label:a11y.frameworkTabs">
                 <button class="code-tab is-active" id="codeTabVue3" type="button" role="tab" aria-selected="true" aria-controls="codePanelVue3" tabindex="0" data-code-tab="vue3">Vue 3</button>
                 <button class="code-tab" id="codeTabVue2" type="button" role="tab" aria-selected="false" aria-controls="codePanelVue2" tabindex="-1" data-code-tab="vue2">Vue 2.7</button>
               </div>
@@ -531,7 +573,13 @@
                 </svg>
                 <span id="codeFile">App.vue</span>
               </span>
-              <button class="code-copy" type="button" data-code-copy aria-label="复制代码">
+              <button
+                class="code-copy"
+                type="button"
+                data-code-copy
+                aria-label="复制代码"
+                data-i18n-attr="aria-label:common.copyCode"
+              >
                 <svg class="code-copy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" />
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -539,7 +587,7 @@
                 <svg class="code-copy-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
-                <span>复制</span>
+                <span data-i18n="common.copy">复制</span>
               </button>
             </div>
 
@@ -555,10 +603,10 @@
         <div class="container">
           <div class="oss-head">
             <div class="reveal">
-              <p class="kicker">开源 · 本地优先</p>
-              <h2 class="sec-title">开源，<br />数据留在你自己手里</h2>
+              <p class="kicker" data-i18n="oss.kicker">开源 · 本地优先</p>
+              <h2 class="sec-title" data-i18n-html="oss.title">开源，<br />数据留在你自己手里</h2>
             </div>
-            <p class="oss-aside reveal" style="--d: 100ms">
+            <p class="oss-aside reveal" style="--d: 100ms" data-i18n="oss.aside">
               Apache-2.0 许可，模板与数据都在本地。
             </p>
           </div>
@@ -572,9 +620,9 @@
                 </svg>
               </span>
               <h3>Apache-2.0</h3>
-              <p>可用于商业项目，也欢迎一起共建。</p>
+              <p data-i18n="oss.apache.desc">可用于商业项目，也欢迎一起共建。</p>
               <a class="oss-link" href="https://github.com/eonsee/doprint" target="_blank" rel="noopener">
-                查看源码
+                <span data-i18n="oss.apache.link">查看源码</span>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
               </a>
             </article>
@@ -586,10 +634,10 @@
                   <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                 </svg>
               </span>
-              <h3>本地优先</h3>
-              <p>模板与数据只存在你的浏览器里。</p>
+              <h3 data-i18n="oss.local.title">本地优先</h3>
+              <p data-i18n="oss.local.desc">模板与数据只存在你的浏览器里。</p>
               <a class="oss-link" href="./designer/">
-                本地试用
+                <span data-i18n="oss.local.link">本地试用</span>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
               </a>
             </article>
@@ -602,10 +650,10 @@
                   <path d="m3.3 7 8.7 5 8.7-5" /><path d="M12 22V12" />
                 </svg>
               </span>
-              <h3>私有化部署</h3>
-              <p>静态托管到任意服务器。</p>
+              <h3 data-i18n="oss.selfhost.title">私有化部署</h3>
+              <p data-i18n="oss.selfhost.desc">静态托管到任意服务器。</p>
               <a class="oss-link" href="https://github.com/eonsee/doprint#readme" target="_blank" rel="noopener">
-                部署文档
+                <span data-i18n="oss.selfhost.link">部署文档</span>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
               </a>
             </article>
@@ -616,8 +664,8 @@
       <!-- ======================================================== 最终 CTA -->
       <section class="final-cta">
         <div class="container cta-inner reveal">
-          <h2 class="cta-title">DoPrint，让打印设计<br />精准到毫米</h2>
-          <p class="cta-sub">打开浏览器就能用，不需要注册。</p>
+          <h2 class="cta-title" data-i18n-html="cta.title">DoPrint，让打印设计<br />精准到毫米</h2>
+          <p class="cta-sub" data-i18n="cta.sub">打开浏览器就能用，不需要注册。</p>
 
           <div class="device-links">
             <a class="device" href="./designer/">
@@ -628,7 +676,7 @@
                   <path d="M12 2.8c2.5 2.6 3.8 5.7 3.8 9.2s-1.3 6.6-3.8 9.2c-2.5-2.6-3.8-5.7-3.8-9.2S9.5 5.4 12 2.8Z" />
                 </svg>
               </span>
-              <span class="device-label">网页端</span>
+              <span class="device-label" data-i18n="cta.web">网页端</span>
             </a>
             <a class="device" href="https://github.com/eonsee/doprint" target="_blank" rel="noopener">
               <span class="device-circle">
@@ -653,19 +701,19 @@
         <footer class="site-footer">
           <div class="container">
             <div class="footer-main">
-              <a class="footer-brand" href="/" aria-label="DoPrint 首页">
+              <a class="footer-brand" href="/" aria-label="DoPrint 首页" data-i18n-attr="aria-label:a11y.home">
                 <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
                   <path d="M22 2.2v28.6" />
                   <circle cx="11" cy="22" r="8.8" />
                 </svg>
                 <span>doprint</span>
               </a>
-              <nav class="footer-links" aria-label="页脚导航">
-                <a href="./designer/">在线体验</a>
-                <a href="#templates">模板中心</a>
-                <a href="#integration">组件集成</a>
-                <a href="https://github.com/eonsee/doprint#readme" target="_blank" rel="noopener">使用文档</a>
-                <a href="https://github.com/eonsee/doprint/issues" target="_blank" rel="noopener">问题反馈</a>
+              <nav class="footer-links" aria-label="页脚导航" data-i18n-attr="aria-label:a11y.footerNav">
+                <a href="./designer/" data-i18n="footer.try">在线体验</a>
+                <a href="#templates" data-i18n="footer.templates">模板中心</a>
+                <a href="#integration" data-i18n="footer.integration">组件集成</a>
+                <a href="https://github.com/eonsee/doprint#readme" target="_blank" rel="noopener" data-i18n="footer.docs">使用文档</a>
+                <a href="https://github.com/eonsee/doprint/issues" target="_blank" rel="noopener" data-i18n="footer.issues">问题反馈</a>
               </nav>
             </div>
             <div class="footer-legal">
@@ -683,19 +731,25 @@
       </section>
     </main>
 
-    <button class="to-top" id="toTop" type="button" aria-label="回到顶部">
+    <button class="to-top" id="toTop" type="button" aria-label="回到顶部" data-i18n-attr="aria-label:a11y.backToTop">
       <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 19V5" /><path d="m6 11 6-6 6 6" />
       </svg>
     </button>
 
     <div class="lightbox" id="lightbox" hidden>
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭大图">
+      <button
+        class="lightbox-close"
+        id="lightboxClose"
+        type="button"
+        aria-label="关闭大图"
+        data-i18n-attr="aria-label:a11y.closeImage"
+      >
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18" /><path d="m6 6 12 12" />
         </svg>
       </button>
-      <img id="lightboxImage" alt="查看大图" />
+      <img id="lightboxImage" alt="查看大图" data-i18n-attr="alt:a11y.viewImage" />
     </div>
 
     <script type="module" src="./landing/landing.js"></script>
