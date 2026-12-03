@@ -313,7 +313,10 @@ app.use((error, req, res, next) => {
 
 const server = app.listen(PORT, HOST, () => {
   console.log(`[doprint] 数据服务 http://${HOST}:${PORT}`)
-  if (hasBuild) console.log(`[doprint] 设计器   http://${HOST}:${PORT}/`)
+  if (hasBuild) {
+    console.log(`[doprint] 官网首页 http://${HOST}:${PORT}/`)
+    console.log(`[doprint] 设计器   http://${HOST}:${PORT}/designer/`)
+  }
 })
 
 server.on('error', (error) => {

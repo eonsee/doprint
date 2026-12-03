@@ -4,7 +4,7 @@
 
 （Vue 3 / Vue 2.7 组件库），支持文本、图形、图片、专业表格、二维码 / 条形码、数据绑定、毫米刻度尺、参考线、多模板管理，以及 SVG / PDF 预览与导出。
 
-[官网](https://doprint.top) · [在线体验](https://doprint.fios.top) · [GitHub](https://github.com/eonsee/doprint) · [Gitee](https://gitee.com/mayekun/doprint)
+[官网](https://doprint.top) · [在线体验](https://doprint.top/designer/) · [GitHub](https://github.com/eonsee/doprint) · [Gitee](https://gitee.com/mayekun/doprint)
 
 ![DoPrint 设计器总览](docs/images/overview.png)
 
@@ -67,7 +67,8 @@ npm run dev
 
 `npm run dev` 会同时启动：
 
-- 设计器：http://localhost:5173
+- 官网首页：http://localhost:5173/
+- 设计器：http://localhost:5173/designer/
 - 本地数据服务：http://127.0.0.1:3301
 
 开发服务器会将 `/api` 代理到本地数据服务。也可以分别启动：
@@ -82,7 +83,8 @@ npm run dev:api   # 只启动数据服务
 ```bash
 npm run build
 npm start
-# 打开 http://127.0.0.1:3301
+# 官网首页：http://127.0.0.1:3301/
+# 设计器：  http://127.0.0.1:3301/designer/
 ```
 
 ## 集成到你的项目（npm 组件库）
@@ -500,6 +502,10 @@ async function saveToServer(designer: Designer) {
 ```text
 server/
   index.mjs              本机数据服务
+index.html               产品官网首页（Vite 多页入口）
+designer/index.html      设计器在线体验页（Vite 多页入口）
+landing/                 官网首页样式与交互
+public/                  官网 OG 封面等静态资源
 src/
   App.vue                演示入口（渲染 DoPrintDesigner）
   index.ts               组件库公共导出
@@ -529,7 +535,8 @@ LICENSE                  Apache License 2.0
 - Vercel：导入 GitHub 仓库，构建命令 `npm run build`，输出目录 `dist`；仓库已提供 `vercel.json`
 - Cloudflare Pages：导入仓库，构建命令 `npm run build`，输出目录 `dist`；也可以使用 `npx wrangler pages deploy dist` 直接发布，`wrangler.toml` 中的项目名可按需修改
 - 顶栏左上角 DoPrint 标志 / 文字会在新标签页打开官网 https://doprint.top
-- 在线体验地址：https://doprint.fios.top
+- 在线体验地址：https://doprint.top/designer/
+- 构建会同时生成官网首页 `dist/index.html` 与设计器 `dist/designer/index.html`：首页入口为根目录 `index.html`，页面样式与交互位于 `landing/`；设计器入口为 `designer/index.html`
 
 在线预览限制：
 
