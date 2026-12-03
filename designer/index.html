@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      DoPrint Designer · Copyright © 2025-2026 eonsee · https://doprint.top
+      Apache License 2.0 · doprint-designer-f9900b51
+    -->
+    <meta name="generator" content="DoPrint Designer" />
+    <meta
+      name="copyright"
+      content="Copyright © 2025-2026 eonsee (https://github.com/eonsee/doprint). Apache-2.0."
+    />
+    <meta
+      name="description"
+      content="DoPrint 设计器在线体验：毫米级画布、专业表格、套打对位与模板中心，浏览器打开即用。"
+    />
+    <link
+      rel="canonical"
+      href="https://doprint.top/designer/"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-family='Arial' font-size='19' font-weight='700' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E"
+    />
+    <title>在线体验 · DoPrint 打印模板设计器</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a light flash.
+      ;(() => {
+        try {
+          const saved = localStorage.getItem('doprint.theme.v1')
+          const dark = saved
+            ? saved === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      .demo-home {
+        position: fixed;
+        left: 16px;
+        bottom: 16px;
+        z-index: 2147483000;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        background: rgba(255, 255, 255, 0.86);
+        color: #334155;
+        font: 500 12px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Microsoft YaHei", sans-serif;
+        text-decoration: none;
+        box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      }
+      .demo-home:hover {
+        color: #2563eb;
+        border-color: rgba(37, 99, 235, 0.35);
+        transform: translateY(-1px);
+      }
+      html[data-theme='dark'] .demo-home {
+        border-color: rgba(255, 255, 255, 0.14);
+        background: rgba(17, 24, 39, 0.82);
+        color: #cbd5e1;
+      }
+      html[data-theme='dark'] .demo-home:hover {
+        color: #93c5fd;
+        border-color: rgba(147, 197, 253, 0.4);
+      }
+      @media (max-width: 640px) {
+        .demo-home {
+          display: none;
+        }
+      }
+    </style>
+    <!-- 百度统计 -->
+    <script>
+      var _hmt = _hmt || [];
+      (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?82eaf6b6442370045607908074deedf4";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+      })();
+    </script>
+    <!-- Umami 统计 -->
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="0e0cdfbe-f1f1-44da-a68f-ba4ea90f4943"
+    ></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <a class="demo-home" href="/">← 返回 DoPrint 官网</a>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,7 +1,10 @@
+import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 const apiTarget = `http://127.0.0.1:${process.env.API_PORT || 3301}`
+const htmlEntry = (path: string) =>
+  fileURLToPath(new URL(path, import.meta.url))
 
 // Kept in built JS/CSS, never rendered: origin marker for distributed copies.
 const COPYRIGHT_BANNER =
@@ -11,6 +14,10 @@ export default defineConfig({
   plugins: [vue()],
   build: {
     rollupOptions: {
+      input: {
+        home: htmlEntry('./index.html'),
+        designer: htmlEntry('./designer/index.html'),
+      },
       output: { banner: COPYRIGHT_BANNER },
     },
   },
