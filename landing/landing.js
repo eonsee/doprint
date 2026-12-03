@@ -1,4 +1,6 @@
 /* DoPrint · 产品首页交互 */
+import { initI18n, t } from './i18n.js'
+
 (() => {
   const header = document.getElementById('siteHeader')
   const menuBtn = document.getElementById('menuBtn')
@@ -25,7 +27,7 @@
   const closeMenu = () => {
     if (!menuBtn || !mobileMenu) return
     menuBtn.setAttribute('aria-expanded', 'false')
-    menuBtn.setAttribute('aria-label', '打开菜单')
+    menuBtn.setAttribute('aria-label', t('a11y.openMenu'))
     mobileMenu.hidden = true
     header.classList.remove('menu-open')
   }
@@ -34,7 +36,7 @@
     menuBtn.addEventListener('click', () => {
       const open = menuBtn.getAttribute('aria-expanded') !== 'true'
       menuBtn.setAttribute('aria-expanded', String(open))
-      menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单')
+      menuBtn.setAttribute('aria-label', t(open ? 'a11y.closeMenu' : 'a11y.openMenu'))
       mobileMenu.hidden = !open
       header.classList.toggle('menu-open', open)
     })
@@ -201,13 +203,13 @@
       try {
         await copyText(text)
         button.classList.add('copied')
-        if (label) label.textContent = '已复制'
+        if (label) label.textContent = t('common.copied')
         window.setTimeout(() => {
           button.classList.remove('copied')
-          if (label) label.textContent = '复制'
+          if (label) label.textContent = t('common.copy')
         }, 1600)
       } catch (error) {
-        if (label) label.textContent = '请手动复制'
+        if (label) label.textContent = t('common.copyManual')
       }
     })
   })
@@ -227,16 +229,16 @@
       try {
         await copyText(text)
         codeCopyBtn.classList.add('copied')
-        codeCopyBtn.setAttribute('aria-label', '已复制')
-        if (label) label.textContent = '已复制'
+        codeCopyBtn.setAttribute('aria-label', t('common.copied'))
+        if (label) label.textContent = t('common.copied')
         window.setTimeout(() => {
           codeCopyBtn.classList.remove('copied')
-          codeCopyBtn.setAttribute('aria-label', '复制代码')
-          if (label) label.textContent = '复制'
+          codeCopyBtn.setAttribute('aria-label', t('common.copyCode'))
+          if (label) label.textContent = t('common.copy')
         }, 1600)
       } catch (error) {
-        codeCopyBtn.setAttribute('aria-label', '请手动复制')
-        if (label) label.textContent = '请手动复制'
+        codeCopyBtn.setAttribute('aria-label', t('common.copyManual'))
+        if (label) label.textContent = t('common.copyManual')
       }
     })
   }
@@ -248,7 +250,7 @@
     if (!lightbox || !lightboxImage || !image) return
     zoomTrigger = trigger || null
     lightboxImage.src = image.currentSrc || image.src
-    lightboxImage.alt = image.alt || '查看大图'
+    lightboxImage.alt = image.alt || t('a11y.viewImage')
     lightbox.hidden = false
     document.body.classList.add('lightbox-open')
     lightboxClose?.focus()
@@ -266,7 +268,7 @@
   document.querySelectorAll('[data-zoom]').forEach((figure) => {
     figure.setAttribute('role', 'button')
     figure.setAttribute('tabindex', '0')
-    figure.setAttribute('aria-label', '查看大图')
+    figure.setAttribute('aria-label', t('a11y.viewImage'))
 
     const open = () => openLightbox(figure.querySelector('img'), figure)
 
@@ -305,4 +307,40 @@
       })
     })
   }
+
+  /* ------------------------------------------------------------ 中英文切换 */
+  const refreshLanguageUi = () => {
+    if (menuBtn) {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true'
+      menuBtn.setAttribute('aria-label', t(open ? 'a11y.closeMenu' : 'a11y.openMenu'))
+    }
+
+    document.querySelectorAll('[data-zoom]').forEach((figure) => {
+      figure.setAttribute('aria-label', t('a11y.viewImage'))
+    })
+
+    document.querySelectorAll('[data-copy], [data-code-copy]').forEach((button) => {
+      const label = button.querySelector('span')
+      if (!label) return
+      label.textContent = button.classList.contains('copied')
+        ? t('common.copied')
+        : t('common.copy')
+    })
+
+    if (codeCopyBtn) {
+      codeCopyBtn.setAttribute(
+        'aria-label',
+        t(codeCopyBtn.classList.contains('copied') ? 'common.copied' : 'common.copyCode')
+      )
+    }
+
+    if (lightbox && !lightbox.hidden && lightboxImage) {
+      const source = zoomTrigger?.querySelector('img')
+      lightboxImage.alt = source?.alt || t('a11y.viewImage')
+    }
+  }
+
+  document.addEventListener('doprint:langchange', refreshLanguageUi)
+  initI18n()
+  refreshLanguageUi()
 })()

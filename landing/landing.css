@@ -240,6 +240,34 @@ button {
   border-color: #2b2b28;
 }
 
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-width: 48px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.lang-btn:hover {
+  border-color: #cecec6;
+  background: #f7f7f4;
+}
+
+.lang-btn:active {
+  background: #f0f0ea;
+}
+
 .menu-btn {
   display: none;
   place-items: center;
@@ -403,6 +431,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 9px;
+  max-width: 100%;
   height: 38px;
   padding: 0 16px;
   border: 1px solid var(--line);
@@ -423,6 +452,7 @@ button {
 }
 
 .hero-badge .dot {
+  flex: none;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -430,6 +460,7 @@ button {
 }
 
 .hero-badge svg {
+  flex: none;
   color: var(--muted-2);
 }
 
@@ -981,6 +1012,10 @@ button {
   gap: 64px;
 }
 
+.integration-grid > * {
+  min-width: 0;
+}
+
 .install {
   display: flex;
   align-items: center;
@@ -1424,6 +1459,11 @@ button {
   color: #9a9a93;
 }
 
+html[lang="en"] .sec-title,
+html[lang="en"] .cta-title {
+  letter-spacing: -0.025em;
+}
+
 .device-links {
   display: flex;
   justify-content: center;
@@ -1683,6 +1723,10 @@ body.lightbox-open {
     display: none;
   }
 
+  .nav-actions {
+    margin-left: auto;
+  }
+
   .menu-btn {
     display: grid;
   }
@@ -1800,6 +1844,13 @@ body.lightbox-open {
     font-size: var(--fs-xs);
   }
 
+  .lang-btn {
+    height: 42px;
+    min-width: 44px;
+    padding: 0 11px;
+    font-size: var(--fs-xs);
+  }
+
   .hero {
     padding: 118px 0 80px;
   }
@@ -1810,9 +1861,11 @@ body.lightbox-open {
   }
 
   .hero-badge {
-    height: 36px;
-    padding: 0 13px;
+    height: auto;
+    min-height: 36px;
+    padding: 7px 13px;
     font-size: var(--fs-xs);
+    line-height: 1.45;
   }
 
   .hero-title {
@@ -2126,6 +2179,12 @@ body.lightbox-open {
   .device-circle svg {
     width: 26px;
     height: 26px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav-actions > .pill-solid {
+    display: none;
   }
 }
 
