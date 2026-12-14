@@ -43,7 +43,8 @@ const movingGuideId = ref('')
 const movingGuideInside = ref(true)
 
 const NICE_STEPS = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]
-const RULER_FONT = '9px "Segoe UI", system-ui, -apple-system, sans-serif'
+const RULER_FONT =
+  '11px -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif'
 
 interface RulerPalette {
   background: string
