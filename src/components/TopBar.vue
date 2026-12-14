@@ -208,8 +208,20 @@ async function onFileChange(event: Event) {
         rel="noopener noreferrer"
         title="访问 DoPrint 官网（新标签页）"
       >
-        <span class="brand-mark">D</span>
-        <span class="brand-name">DoPrint <span class="brand-sub">设计器</span></span>
+        <svg
+          class="brand-mark"
+          viewBox="0 0 24.2 33"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="4.4"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M22 2.2v28.6" />
+          <circle cx="11" cy="22" r="8.8" />
+        </svg>
+        <span class="brand-name">doprint <span class="brand-sub">设计器</span></span>
       </a>
 
       <div class="topbar-divider"></div>

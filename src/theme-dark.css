@@ -27,6 +27,7 @@
   --surface-input: #0f1520;
   --surface-hover: #1c2534;
   --surface-raised: #1d2736;
+  --brand-ink: #f5f5f5;
 }
 
 [data-theme='dark'] ::-webkit-scrollbar-thumb {
