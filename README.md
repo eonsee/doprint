@@ -2,7 +2,7 @@
 
 一款轻量化面向打印场景的可视化模板设计器，秉承极致的设计方案、告别复杂的设计模式、拥有流畅的设计体验和简单容易的集成效果。
 
-（Vue 3 / Vue 2.7 组件库），支持文本、图形、图片、专业表格、二维码 / 条形码、数据绑定、毫米刻度尺、参考线、多模板管理，以及 SVG / PDF 预览与导出。
+（Vue 3 / Vue 2.7 / React 组件库），支持文本、图形、图片、专业表格、二维码 / 条形码、数据绑定、毫米刻度尺、参考线、多模板管理，以及 SVG / PDF 预览与导出。
 
 [官网](https://doprint.top) | [在线体验](https://doprint.top/designer/) | [GitHub](https://github.com/eonsee/doprint) | [Gitee](https://gitee.com/mayekun/doprint)
 
@@ -33,7 +33,7 @@
 - **不打断思路的编辑体验**：模板自动保存，撤销 / 重做保持当前缩放与滚动位置；点击纸张外空白区域即可取消选择，表格单元格修改即时生效；示例数据字段可一键开关后直接拖入页面生成绑定文本
 - **模板中心**：内置开票联络单、商品价签、A5 送货单、出库单（明细重复）与物流面单等官方示例模板，实时生成缩略图，悬停即可查看大图、点击可全屏放大，一键克隆到本地模板库后即可修改使用
 - **多格式可印刷输出**：按实际毫米生成矢量 SVG 与 PDF，支持下载与打印；可导出 PNG / JPG / WebP 图片，也可导出 / 导入模板 JSON，在不同浏览器或设备间迁移
-- **开箱即用的组件库**：同时提供 Vue 3 与 Vue 2.7 构建、ESM + CJS 与类型声明；支持 `closable`、主题切换和界面可见性 API，便于嵌入弹窗、抽屉或自有系统
+- **开箱即用的组件库**：同时提供 Vue 3、Vue 2.7 与 React 构建、ESM + CJS 与类型声明；支持 `closable`、主题切换和界面可见性 API，便于嵌入弹窗、抽屉或自有系统
 - **本地优先的数据能力**：模板与示例数据默认保存在浏览器；可通过本机 Node 服务读取 MySQL 表结构和示例值，密码不落盘
 
 ## 功能特性
@@ -59,7 +59,7 @@
 
 | 模块 | 技术 |
 | --- | --- |
-| 前端框架 | Vue 3 / Vue 2.7 + TypeScript |
+| 前端框架 | Vue 3 / Vue 2.7 + TypeScript（React 18+ 项目通过 `doprint-designer/react` 接入） |
 | 构建工具 | Vite 4 |
 | 画布与交互 | Fabric.js 6 |
 | 表格模型 | 自研 Univer 风格稀疏数据模型 |
@@ -102,7 +102,7 @@ npm start
 
 ## 集成到你的项目（npm 组件库）
 
-设计器同时提供 **Vue 3** 与 **Vue 2.7+** 两套构建，按项目所用版本选择入口（Vue 2.6 及更早版本不支持）。两套构建都包含 ESM + CJS 与 `.d.ts` 类型声明。
+设计器同时提供 **Vue 3**、**Vue 2.7+** 与 **React 18+** 三套构建，按项目所用框架选择入口（Vue 2.6 及更早版本不支持）。三套构建都包含 ESM + CJS 与 `.d.ts` 类型声明。React 构建已内置 Vue 运行时，React 项目不需要安装或配置 Vue。
 
 ### 安装与版本要求
 
@@ -112,7 +112,8 @@ npm install doprint-designer
 
 | 依赖 | 版本 | 说明 |
 | --- | --- | --- |
-| Vue | `^3.5.0` 或 `^2.7.0` | peerDependency，由宿主项目提供 |
+| Vue | `^3.5.0` 或 `^2.7.0` | 可选 peerDependency，仅 `vue3` / `vue2` 入口需要，由宿主项目提供 |
+| React | `^18.0.0` 或 `^19.0.0` | 可选 peerDependency，仅 `react` 入口需要，由宿主项目提供 |
 | Node.js | 18+ | 仅开发 / 构建需要，浏览器运行时不依赖 Node |
 
 相关运行时依赖会随 `doprint-designer` 自动安装，无需单独引入；图标资源已经打进构建产物，不需要额外安装。
@@ -125,6 +126,8 @@ npm install doprint-designer
 | `doprint-designer/vue3/style.css` | Vue 3 样式（必须引入） |
 | `doprint-designer/vue2` | Vue 2.7 组件与类型 |
 | `doprint-designer/vue2/style.css` | Vue 2 样式（必须引入） |
+| `doprint-designer/react` | React 组件、`createDesigner` 与全部类型（类型声明不依赖 Vue） |
+| `doprint-designer/react/style.css` | React 样式（必须引入） |
 | `doprint-designer` | 等同于 `doprint-designer/vue3` |
 
 ### 组件属性与事件
@@ -137,6 +140,8 @@ npm install doprint-designer
 | --- | --- | --- |
 | `ready` | `Designer` | 组件挂载完成，返回设计器实例 |
 | `close` | - | 点击顶栏关闭按钮时触发（`closable` 为 `true` 时可用） |
+
+React 入口的属性与回调同名：`closable`、`onReady(designer)`、`onClose()`，并通过 `ref` 暴露设计器实例（见 [React 集成](#react-集成)）。
 
 嵌入弹窗、抽屉或页面区域时，宿主可以自行控制显示：
 
@@ -248,9 +253,83 @@ export default {
 </style>
 ```
 
+### React 集成
+
+```tsx
+// App.tsx
+import { useRef, useState } from 'react'
+import {
+  DoPrintDesigner,
+  type Designer,
+  type DoPrintDesignerHandle,
+  type PageTemplate,
+} from 'doprint-designer/react'
+import 'doprint-designer/react/style.css'
+
+export default function App() {
+  const designerRef = useRef<DoPrintDesignerHandle>(null)
+  const [open, setOpen] = useState(true)
+
+  /** 保存模板：serialize() 返回可直接 JSON 序列化的 PageTemplate */
+  function saveTemplate(): string | undefined {
+    const designer = designerRef.current?.designer
+    if (!designer) return
+    const template: PageTemplate = designer.serialize()
+    return JSON.stringify(template)
+  }
+
+  /** 回显模板：传入手工保存的 JSON 文本 */
+  async function loadTemplate(text: string) {
+    await designerRef.current?.designer?.importTemplate(text)
+  }
+
+  /** 按打印尺寸导出 PDF 字节 */
+  async function exportPdf() {
+    const designer = designerRef.current?.designer
+    if (!designer) return
+    const bytes: Uint8Array = await designer.generatePDF()
+    const blob = new Blob([bytes], { type: 'application/pdf' })
+    const url = URL.createObjectURL(blob)
+    window.open(url)
+    URL.revokeObjectURL(url)
+  }
+
+  if (!open) return <button onClick={() => setOpen(true)}>打开设计器</button>
+
+  return (
+    // 容器必须有明确高度，设计器会撑满父容器
+    <div style={{ height: '100vh' }}>
+      <DoPrintDesigner
+        ref={designerRef}
+        closable
+        onReady={(designer: Designer) => console.log('设计器已就绪', designer)}
+        onClose={() => setOpen(false)}
+      />
+    </div>
+  )
+}
+```
+
+React 入口的要点：
+
+- 组件把设计器挂载到 React 渲染的外层 `div` 上。这个 `div` 默认 `height: 100%`，撑满父容器，父容器需要有明确高度；`className`、`style`、`id`、`data-*`、DOM 事件等其余属性都会透传给这个 `div`
+- `closable` 变化时就地更新，不会重新挂载设计器（画布、撤销历史和当前模板都保留）；只有组件卸载时才会销毁设计器
+- `ref.current.designer` 在挂载完成后可用（`onReady` 触发时已经赋值），卸载后为 `null`；实例方法与 Vue 入口完全一致，实例上的响应式状态是 `{ value }` 形式（如 `designer.canUndo.value`）
+- React StrictMode 在开发环境会挂载两次，`onReady` 也会触发两次，属于预期行为
+- Next.js（App Router）：入口文件带有 `'use client'`，请在 Client Component 中使用；如果服务端预渲染阶段报错，改用 `next/dynamic` 并关闭 SSR：
+
+```tsx
+import dynamic from 'next/dynamic'
+
+const DoPrintDesigner = dynamic(
+  () => import('doprint-designer/react').then((m) => m.DoPrintDesigner),
+  { ssr: false },
+)
+```
+
 ### 设计器实例 API
 
-`ready` 事件在组件挂载后触发，参数是设计器实例，与 `createDesigner()` 的返回值一致。常用方法：
+`ready` 事件（React 入口为 `onReady`）在组件挂载后触发，参数是设计器实例，与 `createDesigner()` 的返回值一致。常用方法：
 
 | 方法 | 说明 |
 | --- | --- |
@@ -293,10 +372,10 @@ async function saveToServer(designer: Designer) {
 
 ### 样式与布局注意事项
 
-- 必须引入与 Vue 版本对应的 `style.css`，否则布局和控件样式会缺失
-- 组件根节点为 `.app-shell`，高度为 `100%`，外层容器必须有明确高度（如 `100vh` 或固定的 Flex 区域）
+- 必须引入与框架对应的 `style.css`，否则布局和控件样式会缺失
+- 组件根节点为 `.app-shell`，高度为 `100%`，外层容器必须有明确高度（如 `100vh` 或固定的 Flex 区域）；React 入口会多渲染一层容器 `div`，它同样撑满父容器
 - 根节点同时带有 `.doprint-designer`、`data-doprint-designer` 与 `data-doprint-signature`；主要区域使用 `doprint-*` 类名和 `data-doprint-component` / `data-doprint-modal` 属性，便于宿主定位、定制样式和识别来源
-- 设计器依赖 Canvas、`localStorage` 和浏览器 API，只能在客户端渲染；Nuxt 等 SSR 框架请用 `<ClientOnly>` 或动态 `import()` 包裹
+- 设计器依赖 Canvas、`localStorage` 和浏览器 API，只能在客户端渲染；Nuxt 等 SSR 框架请用 `<ClientOnly>` 或动态 `import()` 包裹，Next.js 请在 Client Component 中使用或用 `next/dynamic` 关闭 SSR
 - 模板默认自动保存到浏览器 `localStorage`；需要跨设备共享时，用 `serialize()` / `importTemplate()` 接入自己的后端
 
 ### 数据绑定与数据源
@@ -310,9 +389,11 @@ async function saveToServer(designer: Designer) {
 | 问题 | 解决方式 |
 | --- | --- |
 | 设计器高度为 0 或只显示一条边 | 给外层容器设置明确高度，例如 `height: 100vh` |
-| 样式错乱、按钮没有图标 | 确认已引入 `doprint-designer/vue3/style.css` 或 `vue2/style.css` |
+| 样式错乱、按钮没有图标 | 确认已引入与框架对应的样式：`doprint-designer/vue3/style.css`、`vue2/style.css` 或 `react/style.css` |
 | Vue 2 项目报编译错误 | 升级到 Vue 2.7+，并使用 `doprint-designer/vue2` 入口 |
 | 打包提示 `vue` 重复 | 确认宿主项目只安装一份 Vue，组件库已将 `vue` 设为 external |
+| React 项目需要安装 Vue 吗 | 不需要。`doprint-designer/react` 已内置 Vue 运行时，类型声明也不依赖 Vue；`vue` 与 `react` 都是可选 peerDependency，只装项目实际用到的那一个即可 |
+| Next.js 报 `window is not defined` 等服务端错误 | 在 Client Component 中使用入口，或用 `next/dynamic` 并设置 `ssr: false` |
 | `importTemplate` 没有反应 | 导入的是模板 JSON 文本而不是对象；可通过 `serialize()` 生成标准格式 |
 | 数据库按钮连接失败 | npm 包不包含本地数据服务，需按仓库 `server/index.mjs` 自行部署 |
 
@@ -523,6 +604,9 @@ src/
   App.vue                演示入口（渲染 DoPrintDesigner）
   index.ts               组件库公共导出
   lib.ts                 组件库构建入口（额外引入全局样式）
+  react/
+    index.ts             React 组件（把 Vue 设计器挂载到 React 容器）
+    lib.ts               React 构建入口（额外引入全局样式）
   components/
     DoPrintDesigner.vue  设计器根组件：布局、预览弹窗与全局快捷键
     ...                  顶栏、工具栏、属性面板、图层面板、表格编辑器、预览弹窗等
@@ -536,6 +620,11 @@ src/
     types.ts             模板与元素类型定义
     units.ts             px / mm 换算
 build/vue2/              Vue 2.7 组件库构建工具链
+build/fix-react-types.mjs  React 类型声明后处理（去掉对 Vue 类型的依赖）
+vite.lib.config.ts       Vue 3 组件库构建配置
+vite.react.config.ts     React 组件库构建配置（内置 Vue 运行时）
+tsconfig.lib.json        Vue 3 类型声明配置
+tsconfig.react.json      React 类型声明配置
 dist-lib/                组件库构建产物（npm 包内容，构建生成）
 docs/images/             README 截图
 LICENSE                  Apache License 2.0
@@ -585,7 +674,7 @@ npm whoami --registry=https://registry.npmjs.org/
 
 ```bash
 npm install
-npm run build:lib        # Vue 3 + Vue 2 + 类型声明
+npm run build:lib        # Vue 3 + Vue 2 + React + 类型声明
 npm pack --dry-run       # 查看将要发布的文件，应包含 dist-lib、README、LICENSE
 ```
 
@@ -596,6 +685,7 @@ npm pack --dry-run       # 查看将要发布的文件，应包含 dist-lib、RE
 | `build:lib:vue3` | 构建 `dist-lib/vue3/` 并生成 `dist-lib/types/` |
 | `build:lib:vue2` | 在 `build/vue2/` 中构建 Vue 2.7 产物 |
 | `build:types:vue2` | 生成 `dist-lib/types-vue2/` |
+| `build:lib:react` | 构建 `dist-lib/react/`（内置 Vue 运行时）并生成 `dist-lib/types-react/` |
 
 ### 3. 预演发布
 
@@ -625,6 +715,7 @@ npm view doprint-designer --registry=https://registry.npmjs.org/
 mkdir doprint-test && cd doprint-test && npm init -y
 npm install doprint-designer
 node -e "import('doprint-designer/vue3').then(m => console.log(Object.keys(m)))"
+node -e "import('doprint-designer/react').then(m => console.log(Object.keys(m)))"
 ```
 
 ### 6. 发布后续版本
