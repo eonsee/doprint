@@ -110,8 +110,12 @@ const THEME_STORAGE_KEY = 'doprint.theme.v1'
 const UI_VISIBILITY_STORAGE_KEY = 'doprint.ui.visibility.v1'
 const HISTORY_LIMIT = 50
 const SNAP_STEP = 1
-/** Comfortable canvas scale used by "reset zoom" and the initial fit cap. */
-const DEFAULT_ZOOM_SCALE = 1.2
+/**
+ * Canvas scale used by "reset zoom" and as the cap for "fit to viewport":
+ * 1 is 100%, i.e. true physical size on this display. Text is rasterised at
+ * the zoomed size, so anything smaller than 100% looks soft and hard to read.
+ */
+const DEFAULT_ZOOM_SCALE = 1
 /** Default text size in scene millimetres (14px). */
 const DEFAULT_TEXT_SIZE = DEFAULT_FONT_PX * PX_TO_MM
 const DEFAULT_TEXT_FILL = '#111827'
@@ -1426,7 +1430,8 @@ export function createDesigner() {
     viewportHeight = height
     if (!ready.value || didInitialFit) return
     didInitialFit = true
-    fitToViewport()
+    // Templates open at 100%; fitting to the window is an explicit action.
+    resetZoom()
   }
 
   function fitToViewport() {
@@ -1464,7 +1469,7 @@ export function createDesigner() {
     page.height = clamp(round(height, 1), 20, 1000)
     clampPageMargins()
     clampPageGuides()
-    fitToViewport()
+    // The zoom is the user's setting: resizing the page keeps it.
     scheduleCommit()
   }
 
@@ -4762,9 +4767,9 @@ export function createDesigner() {
       objectCount.value = valid.length
       refreshSelection()
       refreshLayers()
-      // Undo / redo restore the document, not the viewport: refitting here
-      // made the canvas jump back to 100% (or "fit") on every history step.
-      if (!options.keepView) fitToViewport()
+      // Undo / redo restore the document, not the viewport: resetting the zoom
+      // here made the canvas jump back to 100% on every history step.
+      if (!options.keepView) resetZoom()
     } finally {
       if (token === loadToken) restoring = false
     }
