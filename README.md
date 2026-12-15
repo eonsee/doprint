@@ -4,7 +4,7 @@
 
 （Vue 3 / Vue 2.7 / React 组件库），支持文本、图形、图片、专业表格、二维码 / 条形码、数据绑定、毫米刻度尺、参考线、多模板管理，以及 SVG / PDF 预览与导出。
 
-[官网](https://doprint.top) | [在线体验](https://doprint.top/designer/) | [GitHub](https://github.com/eonsee/doprint) | [Gitee](https://gitee.com/mayekun/doprint) | [文档]（https://docs.immyk.cn）
+[官网](https://doprint.top) | [在线体验](https://doprint.top/designer/) | [GitHub](https://github.com/eonsee/doprint) | [Gitee](https://gitee.com/mayekun/doprint) | [文档](https://docs.immyk.cn/)）
 
 ![DoPrint 设计器总览](docs/images/overview.png)
 
