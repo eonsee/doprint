@@ -214,8 +214,8 @@ button {
   border-radius: 10px;
   text-decoration: none;
   font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 
@@ -225,11 +225,6 @@ button {
   width: 30px;
   height: 30px;
   flex: none;
-  border-radius: 9px;
-  background: linear-gradient(150deg, #3a3a35 0%, #131312 46%, #050505 100%);
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 2px 6px -2px rgba(0, 0, 0, 0.35);
   transition: transform 0.25s var(--ease);
 }
 
@@ -240,15 +235,9 @@ button {
 .logo-mark {
   display: block;
   flex: none;
-  width: 13px;
-  height: 18px;
-  color: currentColor;
-}
-
-html[data-theme="dark"] .brand-tile {
-  background: linear-gradient(150deg, #ffffff 0%, #e6e6e0 52%, #cfcfc8 100%);
-  color: #0a0a0a;
-  box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(0, 0, 0, 0.6);
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .nav-center {
@@ -1786,15 +1775,11 @@ html[lang="en"] .cta-title {
 .footer-brand .brand-tile {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
-  background: linear-gradient(150deg, #ffffff 0%, #e6e6e0 52%, #cfcfc8 100%);
-  color: #0a0a0a;
-  box-shadow: inset 0 1px 0 #fff, 0 2px 8px -2px rgba(0, 0, 0, 0.5);
 }
 
 .footer-brand .logo-mark {
-  width: 12px;
-  height: 17px;
+  width: 26px;
+  height: 26px;
 }
 
 .footer-links {
@@ -2102,12 +2087,11 @@ body.lightbox-open {
   .brand-tile {
     width: 28px;
     height: 28px;
-    border-radius: 8px;
   }
 
   .logo-mark {
-    width: 12px;
-    height: 17px;
+    width: 26px;
+    height: 26px;
   }
 
   .nav-group {
