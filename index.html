@@ -24,7 +24,8 @@
       data-i18n-attr="content:meta.keywords"
     />
     <link rel="canonical" href="https://doprint.top/" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta
       property="og:site_name"
@@ -57,15 +58,28 @@
     <meta name="twitter:image" content="https://doprint.top/og-cover.png" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230a0a0a'/%3E%3Cg transform='translate(6.8 3.5) scale(0.76)' fill='none' stroke='white' stroke-width='4.4' stroke-linecap='round'%3E%3Cpath d='M22 2.2v28.6'/%3E%3Ccircle cx='11' cy='22' r='8.8'/%3E%3C/g%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233a3a35'/%3E%3Cstop offset='.5' stop-color='%23131312'/%3E%3Cstop offset='1' stop-color='%23050505'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cg transform='translate(6.8 3.5) scale(.76)' fill='none' stroke='%23fff' stroke-width='4.4' stroke-linecap='round'%3E%3Cpath d='M22 2.2v28.6'/%3E%3Ccircle cx='11' cy='22' r='8.8'/%3E%3C/g%3E%3C/svg%3E"
     />
     <script>
-      document.documentElement.classList.add('js')
-      try {
-        if (localStorage.getItem('doprint.lang.v1') === 'en') {
-          document.documentElement.lang = 'en'
-        }
-      } catch (e) {}
+      ;(function () {
+        var root = document.documentElement
+        root.classList.add('js')
+        try {
+          if (localStorage.getItem('doprint.lang.v1') === 'en') root.lang = 'en'
+        } catch (e) {}
+        try {
+          var mode = localStorage.getItem('doprint.theme.v1') || 'system'
+          if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = 'system'
+          var dark =
+            mode === 'dark' ||
+            (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          root.dataset.theme = dark ? 'dark' : 'light'
+          root.dataset.themeMode = mode
+          root.style.colorScheme = dark ? 'dark' : 'light'
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#ffffff')
+        } catch (e) {}
+      })()
     </script>
     <link rel="stylesheet" href="./landing/landing.css" />
     <script type="application/ld+json">
@@ -106,90 +120,162 @@
     <header class="site-header" id="siteHeader">
       <div class="nav">
         <a class="brand" href="/" aria-label="DoPrint 首页" data-i18n-attr="aria-label:a11y.home">
-          <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
-            <path d="M22 2.2v28.6" />
-            <circle cx="11" cy="22" r="8.8" />
-          </svg>
+          <span class="brand-tile" aria-hidden="true">
+            <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path d="M22 2.2v28.6" />
+              <circle cx="11" cy="22" r="8.8" />
+            </svg>
+          </span>
           <span class="brand-name">doprint</span>
         </a>
 
         <nav class="nav-center" aria-label="主导航" data-i18n-attr="aria-label:a11y.primaryNav">
-          <a href="#features" data-i18n="nav.features">功能特性</a>
-          <a href="#templates" data-i18n="nav.templates">模板中心</a>
-          <a href="#integration" data-i18n="nav.integration">组件集成</a>
-          <a href="#opensource" data-i18n="nav.opensource">开源</a>
+          <a href="#top" data-nav-link="top" class="is-active" data-i18n="nav.home">首页</a>
+          <a href="#features" data-nav-link="features" data-i18n="nav.features">功能特性</a>
+          <a href="#templates" data-nav-link="templates" data-i18n="nav.templates">模板中心</a>
+          <a href="#integration" data-nav-link="integration" data-i18n="nav.integration">组件集成</a>
+          <a href="#opensource" data-nav-link="opensource" data-i18n="nav.opensource">开源</a>
         </nav>
 
         <div class="nav-actions">
-          <a
-            class="pill pill-ghost nav-github"
-            href="https://github.com/eonsee/doprint"
-            target="_blank"
-            rel="noopener"
-          >
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.6 18.4.5 12 .5Z"
-              />
-            </svg>
-            GitHub
-          </a>
-          <button
-            class="lang-btn"
-            id="langBtn"
-            type="button"
-            aria-label="切换为英文"
-            title="Switch to English"
-          >
-            <span id="langLabel" lang="en">EN</span>
-          </button>
+          <div class="nav-group">
+            <a
+              class="nav-github"
+              href="https://github.com/eonsee/doprint"
+              target="_blank"
+              rel="noopener"
+              aria-label="GitHub 仓库"
+              title="GitHub"
+              data-i18n-attr="aria-label:a11y.github"
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.6.5.5 5.6.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.6 18.4.5 12 .5Z"
+                />
+              </svg>
+            </a>
+
+            <div class="nav-menu-wrap">
+              <button
+                class="nav-menu-btn nav-lang-btn"
+                id="langBtn"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="langMenu"
+                aria-label="选择语言"
+                data-i18n-attr="aria-label:a11y.langMenu"
+              >
+                <svg class="icon-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                  <path d="M2 12h20" />
+                </svg>
+                <span id="langLabel">中文</span>
+                <svg class="icon-chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div class="nav-menu" id="langMenu" role="menu" aria-label="选择语言" data-i18n-attr="aria-label:a11y.langMenu" hidden>
+                <button class="nav-menu-item" type="button" role="menuitemradio" aria-checked="true" data-lang-choice="zh" lang="zh-CN">
+                  <span data-i18n="lang.zh">简体中文</span>
+                  <svg class="item-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+                <button class="nav-menu-item" type="button" role="menuitemradio" aria-checked="false" data-lang-choice="en" lang="en">
+                  <span data-i18n="lang.en">English</span>
+                  <svg class="item-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="nav-menu-wrap">
+              <button
+                class="nav-menu-btn nav-theme-btn"
+                id="themeBtn"
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="themeMenu"
+                aria-label="切换主题"
+                data-i18n-attr="aria-label:a11y.themeMenu"
+              >
+                <span class="theme-icon" id="themeIcon" data-mode="system" aria-hidden="true">
+                  <svg data-icon="sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                  <svg data-icon="moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+                  </svg>
+                  <svg data-icon="system" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="14" x="2" y="3" rx="2" />
+                    <line x1="8" x2="16" y1="21" y2="21" />
+                    <line x1="12" x2="12" y1="17" y2="21" />
+                  </svg>
+                </span>
+              </button>
+              <div class="nav-menu" id="themeMenu" role="menu" aria-label="切换主题" data-i18n-attr="aria-label:a11y.themeMenu" hidden>
+                <button class="nav-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="light">
+                  <svg class="item-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                  <span data-i18n="theme.light">浅色</span>
+                  <svg class="item-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+                <button class="nav-menu-item" type="button" role="menuitemradio" aria-checked="false" data-theme-choice="dark">
+                  <svg class="item-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+                  </svg>
+                  <span data-i18n="theme.dark">深色</span>
+                  <svg class="item-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+                <button class="nav-menu-item" type="button" role="menuitemradio" aria-checked="true" data-theme-choice="system">
+                  <svg class="item-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="20" height="14" x="2" y="3" rx="2" />
+                    <line x1="8" x2="16" y1="21" y2="21" />
+                    <line x1="12" x2="12" y1="17" y2="21" />
+                  </svg>
+                  <span data-i18n="theme.system">跟随系统</span>
+                  <svg class="item-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
           <a class="pill pill-solid" href="./designer/">
             <span data-i18n="nav.try">在线体验</span>
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" /><path d="m13 6 6 6-6 6" />
             </svg>
           </a>
-          <button
-            class="menu-btn"
-            id="menuBtn"
-            type="button"
-            aria-label="打开菜单"
-            aria-expanded="false"
-            aria-controls="mobileMenu"
-          >
-            <svg class="menu-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <line x1="4" x2="20" y1="7" y2="7" />
-              <line x1="4" x2="20" y1="12" y2="12" />
-              <line x1="4" x2="20" y1="17" y2="17" />
-            </svg>
-            <svg class="close-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <path d="M18 6 6 18" /><path d="m6 6 12 12" />
-            </svg>
-          </button>
         </div>
       </div>
 
-      <div class="mobile-menu" id="mobileMenu" hidden>
-        <nav aria-label="移动端导航" data-i18n-attr="aria-label:a11y.mobileNav">
-          <a href="#features" data-i18n="nav.features">功能特性</a>
-          <a href="#templates" data-i18n="nav.templates">模板中心</a>
-          <a href="#integration" data-i18n="nav.integration">组件集成</a>
-          <a href="#opensource" data-i18n="nav.opensource">开源</a>
-          <a
-            href="https://github.com/eonsee/doprint"
-            target="_blank"
-            rel="noopener"
-            data-i18n="nav.githubRepo"
-            >GitHub 仓库</a
-          >
-          <a class="pill pill-solid" href="./designer/" data-i18n="nav.try">在线体验</a>
-        </nav>
-      </div>
+      <nav class="mobile-nav" aria-label="主导航" data-i18n-attr="aria-label:a11y.primaryNav">
+        <div class="mobile-nav-inner">
+          <a href="#top" data-nav-link="top" class="is-active" data-i18n="nav.home">首页</a>
+          <a href="#features" data-nav-link="features" data-i18n="nav.features">功能特性</a>
+          <a href="#templates" data-nav-link="templates" data-i18n="nav.templates">模板中心</a>
+          <a href="#integration" data-nav-link="integration" data-i18n="nav.integration">组件集成</a>
+          <a href="#opensource" data-nav-link="opensource" data-i18n="nav.opensource">开源</a>
+        </div>
+      </nav>
     </header>
 
     <main id="main">
       <!-- ============================================================ Hero -->
-      <section class="hero">
+      <section class="hero" id="top">
         <div class="hero-decor" aria-hidden="true">
           <div class="hero-float" style="left: 4%; top: 22%" data-depth="22">
             <span class="bubble bubble-butter" style="--rot: -8deg; width: 88px; height: 88px">
@@ -702,10 +788,12 @@
           <div class="container">
             <div class="footer-main">
               <a class="footer-brand" href="/" aria-label="DoPrint 首页" data-i18n-attr="aria-label:a11y.home">
-                <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
-                  <path d="M22 2.2v28.6" />
-                  <circle cx="11" cy="22" r="8.8" />
-                </svg>
+                <span class="brand-tile" aria-hidden="true">
+                  <svg class="logo-mark" viewBox="0 0 24.2 33" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+                    <path d="M22 2.2v28.6" />
+                    <circle cx="11" cy="22" r="8.8" />
+                  </svg>
+                </span>
                 <span>doprint</span>
               </a>
               <nav class="footer-links" aria-label="页脚导航" data-i18n-attr="aria-label:a11y.footerNav">

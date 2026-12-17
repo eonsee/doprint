@@ -26,16 +26,24 @@ const messages = {
     'a11y.closeImage': '关闭大图',
     'a11y.backToTop': '回到顶部',
     'a11y.frameworkTabs': '框架版本',
+    'a11y.langMenu': '选择语言',
+    'a11y.themeMenu': '切换主题',
+    'a11y.github': 'GitHub 仓库',
 
-    'lang.label': 'EN',
-    'lang.aria': '切换为英文',
-    'lang.title': 'Switch to English',
+    'lang.current': '中文',
+    'lang.zh': '简体中文',
+    'lang.en': 'English',
+
+    'theme.light': '浅色',
+    'theme.dark': '深色',
+    'theme.system': '跟随系统',
 
     'common.copy': '复制',
     'common.copied': '已复制',
     'common.copyManual': '请手动复制',
     'common.copyCode': '复制代码',
 
+    'nav.home': '首页',
     'nav.features': '功能特性',
     'nav.templates': '模板中心',
     'nav.integration': '组件集成',
@@ -144,16 +152,24 @@ const messages = {
     'a11y.closeImage': 'Close image',
     'a11y.backToTop': 'Back to top',
     'a11y.frameworkTabs': 'Framework version',
+    'a11y.langMenu': 'Select language',
+    'a11y.themeMenu': 'Switch theme',
+    'a11y.github': 'GitHub repository',
 
-    'lang.label': '中文',
-    'lang.aria': 'Switch to Chinese',
-    'lang.title': 'Switch to Chinese',
+    'lang.current': 'English',
+    'lang.zh': '简体中文',
+    'lang.en': 'English',
+
+    'theme.light': 'Light',
+    'theme.dark': 'Dark',
+    'theme.system': 'System',
 
     'common.copy': 'Copy',
     'common.copied': 'Copied',
     'common.copyManual': 'Copy manually',
     'common.copyCode': 'Copy code',
 
+    'nav.home': 'Home',
     'nav.features': 'Features',
     'nav.templates': 'Templates',
     'nav.integration': 'Integration',
@@ -301,14 +317,17 @@ const applyTranslations = () => {
   const langLabel = document.getElementById('langLabel')
 
   if (langBtn) {
-    langBtn.setAttribute('aria-label', t('lang.aria'))
-    langBtn.setAttribute('title', t('lang.title'))
+    langBtn.setAttribute('aria-label', t('a11y.langMenu'))
   }
 
   if (langLabel) {
-    langLabel.textContent = t('lang.label')
-    langLabel.lang = current === 'zh' ? 'en' : 'zh-CN'
+    langLabel.textContent = t('lang.current')
+    langLabel.lang = current === 'zh' ? 'zh-CN' : 'en'
   }
+
+  document.querySelectorAll('[data-lang-choice]').forEach((item) => {
+    item.setAttribute('aria-checked', String(item.dataset.langChoice === current))
+  })
 }
 
 export const setLang = (lang, { persist = true } = {}) => {
@@ -320,11 +339,4 @@ export const setLang = (lang, { persist = true } = {}) => {
 
 export const initI18n = () => {
   setLang(readStoredLang() || 'zh', { persist: false })
-
-  const langBtn = document.getElementById('langBtn')
-  if (!langBtn) return
-
-  langBtn.addEventListener('click', () => {
-    setLang(current === 'zh' ? 'en' : 'zh')
-  })
 }

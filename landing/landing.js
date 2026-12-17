@@ -1,10 +1,8 @@
 /* DoPrint · 产品首页交互 */
-import { initI18n, t } from './i18n.js'
+import { initI18n, setLang, t } from './i18n.js'
 
 (() => {
   const header = document.getElementById('siteHeader')
-  const menuBtn = document.getElementById('menuBtn')
-  const mobileMenu = document.getElementById('mobileMenu')
   const lightbox = document.getElementById('lightbox')
   const lightboxImage = document.getElementById('lightboxImage')
   const lightboxClose = document.getElementById('lightboxClose')
@@ -23,33 +21,183 @@ import { initI18n, t } from './i18n.js'
   onScrollHeader()
   window.addEventListener('scroll', onScrollHeader, { passive: true })
 
-  /* ------------------------------------------------------------ 移动菜单 */
-  const closeMenu = () => {
-    if (!menuBtn || !mobileMenu) return
-    menuBtn.setAttribute('aria-expanded', 'false')
-    menuBtn.setAttribute('aria-label', t('a11y.openMenu'))
-    mobileMenu.hidden = true
-    header.classList.remove('menu-open')
+  /* ------------------------------------------------------------ 导航高亮 */
+  const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'))
+  const spySections = []
+  navLinks.forEach((link) => {
+    const id = link.dataset.navLink
+    const section = id && document.getElementById(id)
+    if (section && !spySections.includes(section)) spySections.push(section)
+  })
+
+  let navTicking = false
+  const updateNavActive = () => {
+    navTicking = false
+    if (!spySections.length) return
+    const marker = (window.scrollY || window.pageYOffset || 0) + window.innerHeight * 0.3
+    let currentId = spySections[0].id
+    spySections.forEach((section) => {
+      if (section.offsetTop <= marker) currentId = section.id
+    })
+    if (
+      window.scrollY > 4 &&
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+    ) {
+      currentId = spySections[spySections.length - 1].id
+    }
+    navLinks.forEach((link) => {
+      const active = link.dataset.navLink === currentId
+      link.classList.toggle('is-active', active)
+      if (active) link.setAttribute('aria-current', 'location')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  const requestNavUpdate = () => {
+    if (navTicking) return
+    navTicking = true
+    window.requestAnimationFrame(updateNavActive)
+  }
+  updateNavActive()
+  window.addEventListener('scroll', requestNavUpdate, { passive: true })
+  window.addEventListener('resize', requestNavUpdate, { passive: true })
+
+  /* ---------------------------------------------- 语言 / 主题下拉菜单 */
+  const langBtn = document.getElementById('langBtn')
+  const langMenu = document.getElementById('langMenu')
+  const themeBtn = document.getElementById('themeBtn')
+  const themeMenu = document.getElementById('themeMenu')
+  const themeIcon = document.getElementById('themeIcon')
+  const dropdowns = [
+    { btn: langBtn, menu: langMenu },
+    { btn: themeBtn, menu: themeMenu },
+  ].filter((item) => item.btn && item.menu)
+
+  const getMenuItems = (menu) =>
+    Array.from(menu.querySelectorAll('[role="menuitemradio"], [role="menuitem"]'))
+
+  const closeDropdown = (item, { focusBtn = false } = {}) => {
+    if (!item || !item.menu) return
+    item.menu.hidden = true
+    item.btn.setAttribute('aria-expanded', 'false')
+    if (focusBtn) item.btn.focus()
   }
 
-  if (menuBtn && mobileMenu) {
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') !== 'true'
-      menuBtn.setAttribute('aria-expanded', String(open))
-      menuBtn.setAttribute('aria-label', t(open ? 'a11y.closeMenu' : 'a11y.openMenu'))
-      mobileMenu.hidden = !open
-      header.classList.toggle('menu-open', open)
-    })
-
-    mobileMenu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) closeMenu()
-    })
-
-    document.addEventListener('click', (event) => {
-      if (mobileMenu.hidden) return
-      if (!header.contains(event.target)) closeMenu()
+  const closeDropdowns = (except) => {
+    dropdowns.forEach((item) => {
+      if (item !== except) closeDropdown(item)
     })
   }
+
+  const openDropdown = (item) => {
+    closeDropdowns(item)
+    item.menu.hidden = false
+    item.btn.setAttribute('aria-expanded', 'true')
+    const items = getMenuItems(item.menu)
+    const checked = items.find((el) => el.getAttribute('aria-checked') === 'true')
+    ;(checked || items[0])?.focus()
+  }
+
+  dropdowns.forEach((item) => {
+    item.btn.addEventListener('click', () => {
+      if (item.menu.hidden) openDropdown(item)
+      else closeDropdown(item)
+    })
+
+    item.btn.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown') return
+      event.preventDefault()
+      if (item.menu.hidden) openDropdown(item)
+    })
+
+    item.menu.addEventListener('keydown', (event) => {
+      const items = getMenuItems(item.menu)
+      const index = items.indexOf(document.activeElement)
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        const dir = event.key === 'ArrowDown' ? 1 : -1
+        const next = (index + dir + items.length) % items.length
+        items[next]?.focus()
+      } else if (event.key === 'Home' || event.key === 'End') {
+        event.preventDefault()
+        items[event.key === 'Home' ? 0 : items.length - 1]?.focus()
+      } else if (event.key === 'Escape' || event.key === 'Tab') {
+        if (event.key === 'Escape') event.preventDefault()
+        closeDropdown(item, { focusBtn: event.key === 'Escape' })
+      }
+    })
+  })
+
+  document.addEventListener('click', (event) => {
+    dropdowns.forEach((item) => {
+      if (item.menu.hidden) return
+      if (item.btn.contains(event.target) || item.menu.contains(event.target)) return
+      closeDropdown(item)
+    })
+  })
+
+  /* ------------------------------------------------------------ 语言切换 */
+  document.querySelectorAll('[data-lang-choice]').forEach((item) => {
+    item.addEventListener('click', () => {
+      setLang(item.dataset.langChoice)
+      closeDropdown(
+        dropdowns.find((dropdown) => dropdown.menu.contains(item)),
+        { focusBtn: true }
+      )
+    })
+  })
+
+  /* ------------------------------------------------------------ 主题切换 */
+  const THEME_STORAGE_KEY = 'doprint.theme.v1'
+  const THEME_MODES = ['light', 'dark', 'system']
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+  const themeChoices = Array.from(document.querySelectorAll('[data-theme-choice]'))
+
+  const readThemeMode = () => {
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY)
+      return THEME_MODES.includes(stored) ? stored : 'system'
+    } catch (error) {
+      return 'system'
+    }
+  }
+
+  const applyTheme = (mode, { persist = false } = {}) => {
+    const next = THEME_MODES.includes(mode) ? mode : 'system'
+    const dark = next === 'dark' || (next === 'system' && systemDark.matches)
+    const rootEl = document.documentElement
+    rootEl.dataset.theme = dark ? 'dark' : 'light'
+    rootEl.dataset.themeMode = next
+    rootEl.style.colorScheme = dark ? 'dark' : 'light'
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) meta.setAttribute('content', dark ? '#0a0a0a' : '#ffffff')
+    if (themeIcon) themeIcon.dataset.mode = next
+    themeChoices.forEach((choice) => {
+      choice.setAttribute('aria-checked', String(choice.dataset.themeChoice === next))
+    })
+    if (persist) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, next)
+      } catch (error) {
+        /* localStorage 不可用时仅当前会话生效 */
+      }
+    }
+  }
+
+  themeChoices.forEach((item) => {
+    item.addEventListener('click', () => {
+      applyTheme(item.dataset.themeChoice, { persist: true })
+      closeDropdown(
+        dropdowns.find((dropdown) => dropdown.menu.contains(item)),
+        { focusBtn: true }
+      )
+    })
+  })
+
+  systemDark.addEventListener('change', () => {
+    if (document.documentElement.dataset.themeMode === 'system') applyTheme('system')
+  })
+
+  applyTheme(readThemeMode())
 
   /* ------------------------------------------------------------ 滚动显现 */
   const revealItems = Array.from(document.querySelectorAll('.reveal'))
@@ -289,7 +437,7 @@ import { initI18n, t } from './i18n.js'
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return
     if (lightbox && !lightbox.hidden) closeLightbox()
-    closeMenu()
+    closeDropdowns()
   })
 
   /* ------------------------------------------------------------ 回到顶部 */
@@ -310,11 +458,6 @@ import { initI18n, t } from './i18n.js'
 
   /* ------------------------------------------------------------ 中英文切换 */
   const refreshLanguageUi = () => {
-    if (menuBtn) {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true'
-      menuBtn.setAttribute('aria-label', t(open ? 'a11y.closeMenu' : 'a11y.openMenu'))
-    }
-
     document.querySelectorAll('[data-zoom]').forEach((figure) => {
       figure.setAttribute('aria-label', t('a11y.viewImage'))
     })
