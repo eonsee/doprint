@@ -6,12 +6,12 @@ const messages = {
   zh: {
     'meta.title': 'DoPrint · 打印模板设计，精准到毫米',
     'meta.description':
-      'DoPrint 是一款面向打印场景的可视化模板设计器：真实毫米画布、专业表格、套打对位、模板中心与 SVG / PDF 输出，同时提供 Vue 3 / Vue 2.7 组件库，开源 Apache-2.0。',
+      'DoPrint 是一款面向打印场景的可视化模板设计器：真实毫米画布、专业表格、套打对位、模板中心与 SVG / PDF 输出，同时提供 Vue 3 / Vue 2.7 / React 组件库，开源 Apache-2.0。',
     'meta.keywords':
-      '打印模板设计器,标签设计器,套打,出库单,送货单,面单,Vue 组件库,PDF 打印,SVG 打印,DoPrint',
+      '打印模板设计器,标签设计器,套打,出库单,送货单,面单,Vue 组件库,React 组件库,PDF 打印,SVG 打印,DoPrint',
     'meta.siteName': 'DoPrint 设计器',
     'meta.ogDescription':
-      '毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先，Vue 3 / Vue 2.7 开箱即用。',
+      '毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先，Vue 3 / Vue 2.7 / React 开箱即用。',
     'meta.twitterDescription':
       '毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先。',
 
@@ -103,7 +103,7 @@ const messages = {
 
     'integration.kicker': '组件集成',
     'integration.title': '几行代码，<br />放进你的系统',
-    'integration.lead': 'Vue 3 / 2.7 双版本，ESM + CJS。',
+    'integration.lead': 'Vue 3 / 2.7 / React，ESM + CJS。',
     'integration.docs': '查看集成文档',
 
     'oss.kicker': '开源 · 本地优先',
@@ -132,12 +132,12 @@ const messages = {
   en: {
     'meta.title': 'DoPrint · Print design, precise to the millimetre',
     'meta.description':
-      'DoPrint is a visual template designer for print: a true millimetre canvas, professional tables, pre-printed form alignment, a template library, and SVG / PDF output. Vue 3 / Vue 2.7 components, open source under Apache-2.0.',
+      'DoPrint is a visual template designer for print: a true millimetre canvas, professional tables, pre-printed form alignment, a template library, and SVG / PDF output. Vue 3 / Vue 2.7 / React components, open source under Apache-2.0.',
     'meta.keywords':
-      'print template designer,label designer,form alignment,invoice,delivery note,shipping label,Vue component,PDF print,SVG print,DoPrint',
+      'print template designer,label designer,form alignment,invoice,delivery note,shipping label,Vue component,React component,PDF print,SVG print,DoPrint',
     'meta.siteName': 'DoPrint Designer',
     'meta.ogDescription':
-      'Millimetre canvas, professional tables, form alignment, template library and SVG / PDF output. Open source, local-first, ready for Vue 3 / Vue 2.7.',
+      'Millimetre canvas, professional tables, form alignment, template library and SVG / PDF output. Open source, local-first, ready for Vue 3 / Vue 2.7 / React.',
     'meta.twitterDescription':
       'Millimetre canvas, professional tables, form alignment, template library and SVG / PDF output. Open source, local-first.',
 
@@ -236,7 +236,7 @@ const messages = {
 
     'integration.kicker': 'Component integration',
     'integration.title': 'A few lines,<br />in your system',
-    'integration.lead': 'Vue 3 / 2.7, ESM + CJS.',
+    'integration.lead': 'Vue 3 / 2.7 / React, ESM + CJS.',
     'integration.docs': 'View integration docs',
 
     'oss.kicker': 'Open source · Local-first',

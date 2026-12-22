@@ -296,7 +296,7 @@ import { initI18n, setLang, t } from './i18n.js'
   /* ------------------------------------------------------------ 代码标签 */
   const codeTabs = Array.from(document.querySelectorAll('[data-code-tab]'))
   const codePanels = Array.from(document.querySelectorAll('[data-code-panel]'))
-  const codeFileNames = { vue3: 'App.vue', vue2: 'main.js' }
+  const codeFileNames = { vue3: 'App.vue', vue2: 'main.js', react: 'App.tsx' }
 
   codeTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {

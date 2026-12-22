@@ -15,12 +15,12 @@
     <title data-i18n="meta.title">DoPrint · 打印模板设计，精准到毫米</title>
     <meta
       name="description"
-      content="DoPrint 是一款面向打印场景的可视化模板设计器：真实毫米画布、专业表格、套打对位、模板中心与 SVG / PDF 输出，同时提供 Vue 3 / Vue 2.7 组件库，开源 Apache-2.0。"
+      content="DoPrint 是一款面向打印场景的可视化模板设计器：真实毫米画布、专业表格、套打对位、模板中心与 SVG / PDF 输出，同时提供 Vue 3 / Vue 2.7 / React 组件库，开源 Apache-2.0。"
       data-i18n-attr="content:meta.description"
     />
     <meta
       name="keywords"
-      content="打印模板设计器,标签设计器,套打,出库单,送货单,面单,Vue 组件库,PDF 打印,SVG 打印,DoPrint"
+      content="打印模板设计器,标签设计器,套打,出库单,送货单,面单,Vue 组件库,React 组件库,PDF 打印,SVG 打印,DoPrint"
       data-i18n-attr="content:meta.keywords"
     />
     <link rel="canonical" href="https://doprint.top/" />
@@ -39,7 +39,7 @@
     />
     <meta
       property="og:description"
-      content="毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先，Vue 3 / Vue 2.7 开箱即用。"
+      content="毫米级画布、专业表格、套打对位、模板中心与 SVG / PDF 输出。开源、本地优先，Vue 3 / Vue 2.7 / React 开箱即用。"
       data-i18n-attr="content:meta.ogDescription"
     />
     <meta property="og:url" content="https://doprint.top/" />
@@ -613,7 +613,7 @@
           <div class="integration-copy reveal">
             <p class="kicker" data-i18n="integration.kicker">组件集成</p>
             <h2 class="sec-title" data-i18n-html="integration.title">几行代码，<br />放进你的系统</h2>
-            <p class="lead" data-i18n="integration.lead">Vue 3 / 2.7 双版本，ESM + CJS。</p>
+            <p class="lead" data-i18n="integration.lead">Vue 3 / 2.7 / React，ESM + CJS。</p>
 
             <div class="install">
               <span class="install-prompt" aria-hidden="true">$</span>
@@ -646,6 +646,7 @@
               <div class="code-tabs" role="tablist" aria-label="框架版本" data-i18n-attr="aria-label:a11y.frameworkTabs">
                 <button class="code-tab is-active" id="codeTabVue3" type="button" role="tab" aria-selected="true" aria-controls="codePanelVue3" tabindex="0" data-code-tab="vue3">Vue 3</button>
                 <button class="code-tab" id="codeTabVue2" type="button" role="tab" aria-selected="false" aria-controls="codePanelVue2" tabindex="-1" data-code-tab="vue2">Vue 2.7</button>
+                <button class="code-tab" id="codeTabReact" type="button" role="tab" aria-selected="false" aria-controls="codePanelReact" tabindex="-1" data-code-tab="react">React</button>
               </div>
               <span class="code-file">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -675,6 +676,8 @@
             <pre class="code-panel is-active" id="codePanelVue3" data-code-panel="vue3" role="tabpanel" aria-labelledby="codeTabVue3"><code><span class="code-line"><span class="c-tag">&lt;script setup lang="ts"&gt;</span></span><span class="code-line"><span class="c-key">import</span> { DoPrintDesigner } <span class="c-key">from</span> <span class="c-str">'doprint-designer/vue3'</span></span><span class="code-line"><span class="c-key">import</span> <span class="c-str">'doprint-designer/vue3/style.css'</span></span><span class="code-line"><span class="c-tag">&lt;/script&gt;</span></span><span class="code-line"></span><span class="code-line"><span class="c-tag">&lt;template&gt;</span></span><span class="code-line">  <span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"designer-host"</span><span class="c-tag">&gt;</span></span><span class="code-line">    <span class="c-tag">&lt;DoPrintDesigner</span> <span class="c-attr">closable</span></span><span class="code-line">      <span class="c-attr">@ready</span>=<span class="c-str">"onReady"</span></span><span class="code-line">      <span class="c-attr">@close</span>=<span class="c-str">"open = false"</span> <span class="c-tag">/&gt;</span></span><span class="code-line">  <span class="c-tag">&lt;/div&gt;</span></span><span class="code-line"><span class="c-tag">&lt;/template&gt;</span></span><span class="code-line"></span><span class="code-line"><span class="c-tag">&lt;style&gt;</span></span><span class="code-line"><span class="c-sel">.designer-host</span> { <span class="c-attr">height</span>: <span class="c-num">100vh</span>; }</span><span class="code-line"><span class="c-tag">&lt;/style&gt;</span></span></code></pre>
 
             <pre class="code-panel" id="codePanelVue2" data-code-panel="vue2" role="tabpanel" aria-labelledby="codeTabVue2"><code><span class="code-line"><span class="c-cmt">// main.js</span></span><span class="code-line"><span class="c-key">import</span> Vue <span class="c-key">from</span> <span class="c-str">'vue'</span></span><span class="code-line"><span class="c-key">import</span> App <span class="c-key">from</span> <span class="c-str">'./App.vue'</span></span><span class="code-line"><span class="c-key">import</span> { DoPrintDesigner } <span class="c-key">from</span> <span class="c-str">'doprint-designer/vue2'</span></span><span class="code-line"><span class="c-key">import</span> <span class="c-str">'doprint-designer/vue2/style.css'</span></span><span class="code-line"></span><span class="code-line">Vue.component(<span class="c-str">'DoPrintDesigner'</span>, DoPrintDesigner)</span><span class="code-line"></span><span class="code-line"><span class="c-key">new</span> Vue({ <span class="c-attr">render</span>: (h) =&gt; h(App) }).$mount(<span class="c-str">'#app'</span>)</span></code></pre>
+
+            <pre class="code-panel" id="codePanelReact" data-code-panel="react" role="tabpanel" aria-labelledby="codeTabReact"><code><span class="code-line"><span class="c-cmt">// App.tsx</span></span><span class="code-line"><span class="c-key">import</span> { useState } <span class="c-key">from</span> <span class="c-str">'react'</span></span><span class="code-line"><span class="c-key">import</span> { DoPrintDesigner } <span class="c-key">from</span> <span class="c-str">'doprint-designer/react'</span></span><span class="code-line"><span class="c-key">import</span> <span class="c-str">'doprint-designer/react/style.css'</span></span><span class="code-line"></span><span class="code-line"><span class="c-key">export default function</span> App() {</span><span class="code-line">  <span class="c-key">const</span> [open, setOpen] = <span class="c-key">useState</span>(<span class="c-num">true</span>)</span><span class="code-line"></span><span class="code-line">  <span class="c-key">if</span> (!open) <span class="c-key">return</span> <span class="c-num">null</span></span><span class="code-line"></span><span class="code-line">  <span class="c-key">return</span> (</span><span class="code-line">    <span class="c-tag">&lt;div</span> <span class="c-attr">style</span>={{ <span class="c-attr">height</span>: <span class="c-str">'100vh'</span> }}<span class="c-tag">&gt;</span></span><span class="code-line">      <span class="c-tag">&lt;DoPrintDesigner</span></span><span class="code-line">        <span class="c-attr">closable</span></span><span class="code-line">        <span class="c-attr">onReady</span>={(designer) =&gt; console.log(designer)}</span><span class="code-line">        <span class="c-attr">onClose</span>={() =&gt; setOpen(false)}</span><span class="code-line">      <span class="c-tag">/&gt;</span></span><span class="code-line">    <span class="c-tag">&lt;/div&gt;</span></span><span class="code-line">  )</span><span class="code-line">}</span></code></pre>
           </div>
         </div>
       </section>
