@@ -122,11 +122,17 @@ const messages = {
     'cta.sub': '打开浏览器就能用，不需要注册。',
     'cta.web': '网页端',
 
+    'footer.tagline': '开源打印模板设计器，让打印设计精准到毫米。',
+    'footer.product': '产品',
+    'footer.resources': '资源',
     'footer.try': '在线体验',
     'footer.templates': '模板中心',
     'footer.integration': '组件集成',
     'footer.docs': '使用文档',
     'footer.issues': '问题反馈',
+    'footer.source': '开源仓库',
+    'footer.copyright': '© 2026 DoPrint',
+    'footer.license': '基于 Apache-2.0 开源协议',
   },
 
   en: {
@@ -255,11 +261,17 @@ const messages = {
     'cta.sub': 'Open it in your browser. No signup needed.',
     'cta.web': 'Web app',
 
+    'footer.tagline': 'Open-source print template designer — precise to the millimetre.',
+    'footer.product': 'Product',
+    'footer.resources': 'Resources',
     'footer.try': 'Try online',
     'footer.templates': 'Templates',
     'footer.integration': 'Integration',
     'footer.docs': 'Docs',
     'footer.issues': 'Issues',
+    'footer.source': 'GitHub',
+    'footer.copyright': '© 2026 DoPrint',
+    'footer.license': 'Licensed under Apache-2.0',
   },
 }
 
