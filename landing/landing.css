@@ -661,48 +661,10 @@ button {
   text-align: center;
 }
 
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  max-width: 100%;
-  height: 38px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--glass-badge);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  font-size: var(--fs-xs);
-  color: var(--muted);
-  text-decoration: none;
-  box-shadow: 0 14px 30px -24px rgba(0, 0, 0, 0.35);
-  transition: border-color 0.25s, background 0.25s, color 0.25s;
-}
-
-.hero-badge:hover {
-  border-color: var(--line-hover);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.hero-badge .dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.hero-badge svg {
-  flex: none;
-  color: var(--muted-2);
-}
-
 .hero-title {
   position: relative;
   width: min(1020px, 100%);
-  margin: 24px 0 0;
+  margin: 0;
 }
 
 .wordmark {
@@ -2181,17 +2143,8 @@ body.lightbox-open {
     mask-image: radial-gradient(ellipse 80% 62% at 50% 42%, #000 24%, transparent 78%);
   }
 
-  .hero-badge {
-    height: auto;
-    min-height: 36px;
-    padding: 7px 13px;
-    font-size: var(--fs-xs);
-    line-height: 1.45;
-  }
-
   .hero-title {
     width: 100%;
-    margin-top: 20px;
   }
 
   .hand-note {

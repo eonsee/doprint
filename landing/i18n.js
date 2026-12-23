@@ -51,7 +51,6 @@ const messages = {
     'nav.try': '在线体验',
     'nav.githubRepo': 'GitHub 仓库',
 
-    'hero.badge': '开源打印模板设计器 · v1.1.3',
     'hero.srTitle': 'DoPrint 打印模板设计器，打印模板设计，精准到毫米',
     'hero.sub': '毫米级画布、专业表格、套打对位与数据绑定，从设计到打印，一次到位。',
     'hero.ctaPrimary': '免费开始设计',
@@ -183,7 +182,6 @@ const messages = {
     'nav.try': 'Try online',
     'nav.githubRepo': 'GitHub repository',
 
-    'hero.badge': 'Open-source template designer · v1.1.3',
     'hero.srTitle':
       'DoPrint print template designer — print template design, precise to the millimetre.',
     'hero.sub':
